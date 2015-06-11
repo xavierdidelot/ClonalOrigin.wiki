@@ -1,0 +1,53 @@
+## Step 0. Obtain and install prerequisite software ##
+
+  * Subversion, from http://subversion.tigris.org
+  * GNU Scientific Library
+  * Optional: Qt4 development libraries, needed for graphical interface
+
+## Step 1. Check out the ClonalOrigin source code ##
+
+```
+svn checkout http://clonalorigin.googlecode.com/svn/trunk/ clonalorigin
+```
+
+## Step 2. Configure the ClonalOrigin build ##
+
+We'll assume you want to install to your home directory.
+```
+cd clonalorigin/warg
+./autogen.sh
+./configure --prefix=$HOME
+```
+
+Or if you prefer the qmake manager:
+```
+cd clonalorigin/warg
+qmake
+```
+
+## Step 3. Build and install ClonalOrigin ##
+
+```
+make
+make install
+```
+
+## Optional Step 4. Build and install the graphical interface ##
+
+```
+cd clonalorigin/gui
+qmake
+make
+```
+
+and you should get an executable file called gui (Linux), gui.exe (Windows) or gui.app (MacOS).
+
+
+---
+
+
+## Using ClonalOrigin ##
+
+ClonalOrigin has now been installed to the directory $HOME/bin, as a program called 'warg'.  The name is shorthand for 'weak Ancestral Recombination Graph', a diminutive term for the probabilistic graphical model on which ClonalOrigin does inference.  If $HOME/bin is not already part of your PATH environment variable now would be a good time to add it.  Once done, the ClonalOrigin software can be run simply by typing 'warg'.  Note that if the GNU Scientific Library was installed to a non-standard location, it may be able to add the path to the directory containing libgsl to the environment variable LD\_LIBRARY\_PATH (on Linux) or DYLD\_LIBRARY\_PATH (on Mac OS X).
+
+Further instructions about getting data into and out of ClonalOrigin are on this wiki page:  FromGenomeAssemblyToRecombination
